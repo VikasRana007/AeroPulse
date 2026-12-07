@@ -1,0 +1,31 @@
+# Gradle & Build Outputs
+.gradle/
+build/
+*/build/
+.kotlin/
+
+# Local configuration & Secrets
+local.properties
+secrets.properties
+*.keystore
+*.jks
+*.p12
+*.pepk
+
+# IDE & Android Studio
+.idea/
+*.iml
+*.iws
+*.ipr
+.navigation/
+.editorconfig.local
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+.directory
+
+# Static Analysis & Reports
+/reports
+**/build/reports/
+.detekt/

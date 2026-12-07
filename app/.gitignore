@@ -1,0 +1,4 @@
+# Module build directory & local configs
+/build
+*.keystore
+*.jks
