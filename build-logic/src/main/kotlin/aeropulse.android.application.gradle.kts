@@ -1,18 +1,19 @@
+import com.android.build.api.dsl.ApplicationExtension
 import org.gradle.api.JavaVersion
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
 
-android {
-    compileSdk = 35
+extensions.configure<ApplicationExtension> {
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.vikas.aeropulse"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
 
@@ -34,8 +35,8 @@ android {
     configureBuildTypes()
 }
 
-kotlin {
+extensions.configure<KotlinAndroidProjectExtension> {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }

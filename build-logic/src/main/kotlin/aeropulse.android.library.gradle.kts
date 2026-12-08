@@ -1,12 +1,13 @@
+import com.android.build.api.dsl.LibraryExtension
 import org.gradle.api.JavaVersion
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
 }
 
-android {
+extensions.configure<LibraryExtension> {
     compileSdk = 35
 
     defaultConfig {
@@ -27,8 +28,8 @@ android {
     configureBuildTypes()
 }
 
-kotlin {
+extensions.configure<KotlinAndroidProjectExtension> {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
