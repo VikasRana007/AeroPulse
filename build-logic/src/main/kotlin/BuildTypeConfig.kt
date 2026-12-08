@@ -15,6 +15,9 @@ fun CommonExtension<*, *, *, *, *, *>.configureBuildTypes() {
         create("staging") {
             initWith(getByName("debug"))
             matchingFallbacks.add("debug")
+            if (this is ApplicationBuildType) {
+                isDebuggable = false
+            }
             buildConfigField("String", "API_BASE_URL", "\"${BuildTypeConfig.API_BASE_URL}\"")
             buildConfigField("Boolean", "ENABLE_LOGGING", "true")
             isMinifyEnabled = true
