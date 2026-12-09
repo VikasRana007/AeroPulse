@@ -34,3 +34,5 @@
 - **Phase 3:** Core MVI contracts (`UiState`, `UiIntent`, `UiEffect`, pure `Reducer`) + Navigation 3 `NavKey` routes & back-stack holder.
 - **Phase 4:** `:core:ui` + `:feature:feed`, `:feature:detail`, and `:feature:create` Compose screens.
 - **Phase 5:** Unit test suite for pure `Reducer` transitions, Use Cases, and ViewModel `Flow`/debounce behavior.
+
+- **Public APIs Github** "https://github.com/public-apis/public-apis"
