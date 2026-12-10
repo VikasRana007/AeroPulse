@@ -21,7 +21,8 @@ dependencies {
     implementation(project(":core:datastore"))
     implementation(project(":core:ui_components"))
 
-    // Navigation 3 & Hilt Navigation
+    // Activity Compose & Navigation 3
+    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation3.runtime)
 
     // Timber
