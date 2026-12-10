@@ -36,3 +36,19 @@
 - **Phase 5:** Unit test suite for pure `Reducer` transitions, Use Cases, and ViewModel `Flow`/debounce behavior.
 
 - **Public APIs Github** "https://github.com/public-apis/public-apis"
+  AeroPulse
+  ├── :app                      # App entry point & Hilt container
+  ├── build-logic               # Included build for Gradle Convention Plugins
+  ├── :domain                   # Pure Kotlin domain (Entities, Repositories, Use Cases, Validators)
+  ├── :data                     # Data implementations (Retrofit, Room SSOT, RemoteMediator)
+  ├── :feature
+  │   ├── :feature:feed         # Paginated news feed & debounced search
+  │   ├── :feature:detail       # Article & launch detail view
+  │   └── :feature:create       # Mission Watchlist form screen
+  └── :core
+  ├── :core:logger          # AppLogger interface (Timber / Production loggers)
+  ├── :core:network         # OkHttp client & Retrofit service
+  ├── :core:database        # Room DB, DAOs & TypeConverters
+  ├── :core:datastore       # Preferences DataStore manager
+  ├── :core:ui_components   # Material 3 Design System & Shimmers
+  └── :core:testing         # Coroutines & Turbine test rules

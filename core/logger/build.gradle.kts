@@ -1,5 +1,6 @@
 plugins {
     id("aeropulse.android.library")
+    id("aeropulse.android.hilt")
 }
 
 android {
@@ -9,8 +10,4 @@ android {
 dependencies {
     implementation(libs.timber)
     implementation(libs.androidx.core.ktx)
-
-    testImplementation(libs.junit4)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
 }

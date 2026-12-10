@@ -20,6 +20,7 @@ dependencies {
     "implementation"(platform(bom))
     "androidTestImplementation"(platform(bom))
 
+    "implementation"(libs.findLibrary("androidx.activity.compose").get())
     "implementation"(libs.findLibrary("androidx.compose.ui").get())
     "implementation"(libs.findLibrary("androidx.compose.ui.graphics").get())
     "implementation"(libs.findLibrary("androidx.compose.ui.tooling.preview").get())
