@@ -1,12 +1,12 @@
 import com.android.build.api.dsl.LibraryExtension
+import com.android.build.api.variant.HostTestBuilder
+import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import org.gradle.api.JavaVersion
 import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.kotlin.dsl.getByType
-import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 plugins {
     id("com.android.library")
-    id("org.jetbrains.kotlin.android")
 }
 
 extensions.configure<LibraryExtension> {
@@ -27,12 +27,12 @@ extensions.configure<LibraryExtension> {
         buildConfig = true
     }
 
-    configureBuildTypes()
+    configureLibraryBuildTypes()
 }
 
-extensions.configure<KotlinAndroidProjectExtension> {
-    compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+extensions.configure<LibraryAndroidComponentsExtension> {
+    beforeVariants { variantBuilder ->
+        variantBuilder.hostTests[HostTestBuilder.UNIT_TEST_TYPE]?.enable = true
     }
 }
 

@@ -7,11 +7,7 @@ plugins {
 }
 
 val commonExtension = extensions.findByType(CommonExtension::class.java)
-commonExtension?.apply {
-    buildFeatures {
-        compose = true
-    }
-}
+commonExtension?.buildFeatures?.compose = true
 
 val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
