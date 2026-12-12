@@ -1,10 +1,10 @@
 import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+import com.android.build.api.variant.HostTestBuilder
 import org.gradle.api.JavaVersion
-import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 extensions.configure<ApplicationExtension> {
@@ -32,11 +32,11 @@ extensions.configure<ApplicationExtension> {
         buildConfig = true
     }
 
-    configureBuildTypes()
+    configureApplicationBuildTypes()
 }
 
-extensions.configure<KotlinAndroidProjectExtension> {
-    compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+extensions.configure<ApplicationAndroidComponentsExtension> {
+    beforeVariants { variantBuilder ->
+        variantBuilder.hostTests[HostTestBuilder.UNIT_TEST_TYPE]?.enable = true
     }
 }
