@@ -10,4 +10,7 @@ android {
 dependencies {
     implementation(libs.timber)
     implementation(libs.androidx.core.ktx)
+
+    testImplementation(libs.junit4)
+    testImplementation(libs.timber)
 }
