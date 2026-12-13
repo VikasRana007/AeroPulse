@@ -49,7 +49,7 @@ fun LibraryExtension.configureLibraryBuildTypes() {
             matchingFallbacks.add("debug")
             buildConfigField("String", "API_BASE_URL", "\"${BuildTypeConfig.API_BASE_URL}\"")
             buildConfigField("Boolean", "ENABLE_LOGGING", "true")
-            isMinifyEnabled = true
+            isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -59,7 +59,7 @@ fun LibraryExtension.configureLibraryBuildTypes() {
         getByName("release") {
             buildConfigField("String", "API_BASE_URL", "\"${BuildTypeConfig.API_BASE_URL}\"")
             buildConfigField("Boolean", "ENABLE_LOGGING", "false")
-            isMinifyEnabled = true
+            isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
