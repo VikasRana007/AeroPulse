@@ -6,17 +6,24 @@ Built with modern Android development best practices: 100% Jetpack Compose, stat
 
 ---
 
-## 🛠 Core Tech Stack & Architecture
+## 🛠 Core Tech Stack & Verified Toolchain
 
-- **Language:** 100% Kotlin
-- **UI Framework:** Jetpack Compose + Material 3 Design System
-- **Navigation:** Navigation 3 (`androidx.navigation3`) with observable back-stack state
+| Toolchain Component         | Version         | Description                                                       |
+|:----------------------------|:----------------|:------------------------------------------------------------------|
+| **Android Gradle Plugin**   | `9.0.0`         | Latest AGP release configured with build-logic convention plugins |
+| **Gradle Wrapper**          | `9.6.0`         | Cached local distribution (prevents network download timeouts)    |
+| **Kotlin (KGP)**            | `2.1.10`        | 100% idiomatic Kotlin with explicit types and coroutines          |
+| **KSP Plugin**              | `2.1.10-1.0.31` | Kotlin Symbol Processing for Room & Hilt code generation          |
+| **Compose Compiler Plugin** | `2.1.10`        | Jetpack Compose compiler matched to Kotlin version                |
+| **Dependency Injection**    | Hilt `2.61`     | `@HiltViewModel` & `@Singleton` constructor injection             |
+| **Java JDK**                | `17`            | Standard JVM Target across all 12 modules                         |
+
+- **UI & Navigation:** Jetpack Compose + Material 3 + Navigation 3 (`androidx.navigation3`)
 - **Architecture:** Unidirectional Data Flow (**MVI**) with pure synchronous Reducers, explicit `UiIntent` sealed interfaces, and `Channel<UiEffect>` events
-- **Dependency Injection:** Hilt (`@HiltViewModel`, `@Singleton`)
-- **Offline-First Storage:** Room Database (`:core:database`) as Single Source of Truth (SSOT) + Paging 3 `RemoteMediator`
+- **Offline Storage:** Room Database (`:core:database`) as Single Source of Truth (SSOT) + Paging 3 `RemoteMediator`
 - **Preferences:** Preferences DataStore (`:core:datastore`) for search history, filters, and settings
 - **Networking:** Retrofit 2 + OkHttp 4 + Kotlinx Serialization
-- **Build Infrastructure:** Included build (`build-logic`) with Gradle Convention Plugins
+- **Image Loading:** Coil 3 (`coil-compose`)
 - **Build Variants:**
   - `debug`: Logging enabled, development configuration
   - `staging`: `.staging` applicationId suffix, R8 enabled, Timber logging enabled
@@ -29,21 +36,21 @@ Built with modern Android development best practices: 100% Jetpack Compose, stat
 
 ```
 AeroPulse
-├── :app                   # Application root, Hilt entry point, NavDisplay host
-├── :build-logic           # Gradle convention plugins (Application, Library, Compose, Hilt)
-├── :core
-│   ├── :core:logger       # AppLogger interface (TimberLogger for staging/debug, ProductionLogger for release)
-│   ├── :core:network      # Retrofit API service, OkHttp retry interceptor, AppError mapping (Phase 2)
-│   ├── :core:database     # Room SSOT database, DAOs, TypeConverters (Phase 2)
-│   ├── :core:datastore    # Preferences DataStore for search history & settings (Phase 2)
-│   ├── :core:ui           # Material 3 Design System, Shimmer loaders, Error composables (Phase 4)
-│   └── :core:testing      # MainDispatcherRule, Fake repositories, Turbine helpers (Phase 5)
-├── :domain                # Pure Kotlin module: Entities, Repository Interfaces, Use Cases (Phase 2)
-├── :data                  # Data implementation: RemoteMediator, DTO mappers, Repositories (Phase 2)
-└── :feature
-    ├── :feature:feed      # Paginated spaceflight news feed & search (Phase 4)
-    ├── :feature:detail    # Article & launch detail view (Phase 4)
-    └── :feature:create    # Mission Watchlist & Launch Notes form (Phase 4)
+├── :app                         # Application root, Hilt entry point, NavDisplay host
+├── :build-logic                 # Included build for Gradle convention plugins
+├── :domain                      # Pure Kotlin module: Entities, Repository Interfaces, Use Cases, Validators
+├── :data                        # Data implementation: RemoteMediator, DTO mappers, Repositories
+├── :feature
+│   ├── :feature:feed            # Paginated spaceflight news feed & debounced search
+│   ├── :feature:detail          # Article & launch detail view
+│   └── :feature:create          # Mission Watchlist form screen
+└── :core
+    ├── :core:logger             # AppLogger interface (TimberLogger for debug/staging, ProductionLogger for release)
+    ├── :core:network            # Retrofit API service, OkHttp retry interceptor, AppError mapping
+    ├── :core:database           # Room SSOT database, DAOs, TypeConverters
+    ├── :core:datastore          # Preferences DataStore for search history & settings
+    ├── :core:ui_components      # Material 3 Design System, Shimmer loaders, Error composables
+    └── :core:testing            # MainDispatcherRule, Fake repositories, Turbine helpers
 ```
 
 ---
@@ -55,13 +62,13 @@ AeroPulse
 - JDK 17
 - Android SDK 36 (minSdk 26)
 
-### Build Commands
+### Build & Test Commands
 
 ```bash
 # Build Staging APK
 ./gradlew assembleStaging
 
-# Run Unit Tests
+# Run Unit Tests across all modules
 ./gradlew testStagingUnitTest
 
 # Run Detekt Lint Analysis
@@ -74,7 +81,7 @@ AeroPulse
 
 Automated with **GitHub Actions** (`.github/workflows/ci-cd.yml`):
 - Runs **Detekt** static code analysis on every push & pull request
-- Executes `testStagingUnitTest` unit tests
+- Executes `testStagingUnitTest` unit tests across all 12 modules
 - Builds `assembleStaging` APK on pull requests
 - Bundles `bundleProduction` AAB on main branch merges
 

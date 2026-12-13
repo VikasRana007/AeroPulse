@@ -20,35 +20,24 @@
 - `:core:network` — OkHttp client with exponential backoff retry interceptor, Kotlinx Serialization converter, and `AppError` mapper.
 - `:core:database` — Room Database, Article/RemoteKeys/Watchlist DAOs, TypeConverters.
 - `:core:datastore` — Preferences DataStore manager for search history, filter preferences, and user settings.
-- `:core:ui` — Material 3 Design System, Shimmer loaders, Error/Empty state composables.
+- `:core:ui_components` — Material 3 Design System, Shimmer loaders, Error/Empty state composables.
 - `:core:testing` — `MainDispatcherRule`, Fake repositories, Turbine helpers.
 - `build-logic` — Convention plugins (`aeropulse.android.application`, `aeropulse.android.library`, `aeropulse.android.compose`, `aeropulse.android.hilt`).
 
-## 3. Execution Roadmap (Execute Phase-by-Phase)
-- **Phase 1 (Current Task):**
-    1. Update `gradle/libs.versions.toml` with Compose BOM, Navigation 3, Hilt, Room, DataStore, Retrofit, Kotlinx Serialization, Paging 3, Timber, Detekt, JUnit 5, and Turbine.
-    2. Set up `build-logic` included build with `BuildTypeConfig.kt` (`debug`, `staging`, `production` with `API_BASE_URL` and `ENABLE_LOGGING` `BuildConfig` fields) and convention plugins.
-    3. Create `:core:logger` with `AppLogger` interface, `src/staging` (`TimberLogger`), `src/production` (`ProductionLogger`), and `consumer-rules.pro`.
-    4. Add `.github/workflows/ci-cd.yml` running `detekt`, `testStagingUnitTest`, `assembleStaging` (on PRs), and `bundleProduction` (on `main`).
+## 3. Verified Toolchain Matrix (Coordinated Baseline)
+| Toolchain Component             | Version         | Purpose / Compatibility Notes                                   |
+|:--------------------------------|:----------------|:----------------------------------------------------------------|
+| **Android Gradle Plugin (AGP)** | `9.0.0`         | Matches Hilt 2.61 requirements & AGP 9 build type API.          |
+| **Gradle Wrapper**              | `9.6.0`         | Cached local distribution (prevents network download timeouts). |
+| **Kotlin (KGP)**                | `2.1.10`        | Fully supported on AGP 9.0.0 & Gradle 8.12.                     |
+| **KSP Plugin**                  | `2.1.10-1.0.31` | Matches Kotlin 2.1.10 for Room compiler & Hilt code gen.        |
+| **Compose Compiler Plugin**     | `2.1.10`        | Matched to Kotlin version.                                      |
+| **Hilt**                        | `2.61`          | Latest Hilt DI release.                                         |
+| **Java JDK**                    | `17`            | Standard JVM Target across all modules.                         |
+
+## 4. Execution Roadmap
+- **Phase 1 (Completed):** Version catalog, `build-logic` convention plugins, `:core:logger` (AppLogger, Timber, ProductionLogger, Hilt module, unit tests), and CI/CD workflow.
 - **Phase 2:** `:domain` models/use cases/validators, `:core:network`, `:core:database`, `:core:datastore`, and `:data` repository implementations.
 - **Phase 3:** Core MVI contracts (`UiState`, `UiIntent`, `UiEffect`, pure `Reducer`) + Navigation 3 `NavKey` routes & back-stack holder.
-- **Phase 4:** `:core:ui` + `:feature:feed`, `:feature:detail`, and `:feature:create` Compose screens.
+- **Phase 4:** `:core:ui_components` + `:feature:feed`, `:feature:detail`, and `:feature:create` Compose screens.
 - **Phase 5:** Unit test suite for pure `Reducer` transitions, Use Cases, and ViewModel `Flow`/debounce behavior.
-
-- **Public APIs Github** "https://github.com/public-apis/public-apis"
-  AeroPulse
-  ├── :app                      # App entry point & Hilt container
-  ├── build-logic               # Included build for Gradle Convention Plugins
-  ├── :domain                   # Pure Kotlin domain (Entities, Repositories, Use Cases, Validators)
-  ├── :data                     # Data implementations (Retrofit, Room SSOT, RemoteMediator)
-  ├── :feature
-  │   ├── :feature:feed         # Paginated news feed & debounced search
-  │   ├── :feature:detail       # Article & launch detail view
-  │   └── :feature:create       # Mission Watchlist form screen
-  └── :core
-  ├── :core:logger          # AppLogger interface (Timber / Production loggers)
-  ├── :core:network         # OkHttp client & Retrofit service
-  ├── :core:database        # Room DB, DAOs & TypeConverters
-  ├── :core:datastore       # Preferences DataStore manager
-  ├── :core:ui_components   # Material 3 Design System & Shimmers
-  └── :core:testing         # Coroutines & Turbine test rules
