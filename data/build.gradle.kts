@@ -15,8 +15,13 @@ dependencies {
     implementation(project(":core:datastore"))
     implementation(project(":core:logger"))
 
+    // Room KTX & Retrofit Core
+    implementation(libs.androidx.room.ktx)
+    implementation(libs.retrofit.core)
+
     // Paging 3
     implementation(libs.androidx.paging.runtime)
+    implementation(libs.androidx.paging.compose)
 
     testImplementation(libs.junit4)
     testImplementation(project(":core:testing"))
