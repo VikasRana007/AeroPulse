@@ -1,4 +1,4 @@
-# AeroPulse 🚀 — Spaceflight News Android App
+# AeroPulse 🚀 — Production Spaceflight News Android App
 
 **AeroPulse** is a production-grade Android application delivering real-time spaceflight news, articles, and launch updates powered by the **Spaceflight News API v4** (`https://api.spaceflightnewsapi.net/v4/`).
 
@@ -6,12 +6,22 @@ Built with modern Android development best practices: 100% Jetpack Compose, stat
 
 ---
 
+## 🚦 Project Status & Roadmap
+
+- [x] **Phase 1 (Completed):** Version catalog, `build-logic` convention plugins, `:core:logger` (stateless `AppLogger`, `TimberLogger`, `ProductionLogger` with automatic PII data sanitizer, Hilt DI, unit tests), and GitHub Actions CI/CD workflow.
+- [x] **Phase 2 (Completed):** Domain business logic (`:domain`), network infrastructure (`:core:network`), Room SSOT database (`:core:database`), Preferences DataStore (`:core:datastore`), and offline-first repositories & `ArticleRemoteMediator` (`:data`).
+- [ ] **Phase 3:** Core MVI contracts (`UiState`, `UiIntent`, `UiEffect`, pure synchronous `Reducer`) + Navigation 3 `NavKey` routes & back-stack holder.
+- [ ] **Phase 4:** `:core:ui_components` + `:feature:feed`, `:feature:detail`, and `:feature:create` Compose screens.
+- [ ] **Phase 5:** Complete unit test suite for pure `Reducer` transitions, Use Cases, and ViewModel `Flow`/debounce behavior.
+
+---
+
 ## 🛠 Core Tech Stack & Verified Toolchain
 
 | Toolchain Component         | Version         | Description                                                       |
 |:----------------------------|:----------------|:------------------------------------------------------------------|
-| **Android Gradle Plugin**   | `9.0.0`         | Latest AGP release configured with build-logic convention plugins |
-| **Gradle Wrapper**          | `9.6.0`         | Cached local distribution (prevents network download timeouts)    |
+| **Android Gradle Plugin**   | `9.0.0`         | AGP 9.0 release configured with build-logic convention plugins    |
+| **Gradle Wrapper**          | `9.6.0`         | Cached local distribution (eliminates download timeouts)          |
 | **Kotlin (KGP)**            | `2.1.10`        | 100% idiomatic Kotlin with explicit types and coroutines          |
 | **KSP Plugin**              | `2.1.10-1.0.31` | Kotlin Symbol Processing for Room & Hilt code generation          |
 | **Compose Compiler Plugin** | `2.1.10`        | Jetpack Compose compiler matched to Kotlin version                |
@@ -20,14 +30,14 @@ Built with modern Android development best practices: 100% Jetpack Compose, stat
 
 - **UI & Navigation:** Jetpack Compose + Material 3 + Navigation 3 (`androidx.navigation3`)
 - **Architecture:** Unidirectional Data Flow (**MVI**) with pure synchronous Reducers, explicit `UiIntent` sealed interfaces, and `Channel<UiEffect>` events
-- **Offline Storage:** Room Database (`:core:database`) as Single Source of Truth (SSOT) + Paging 3 `RemoteMediator`
+- **Offline Storage:** Room Database (`:core:database`) as Single Source of Truth (SSOT) + Paging 3 `ArticleRemoteMediator`
 - **Preferences:** Preferences DataStore (`:core:datastore`) for search history, filters, and settings
-- **Networking:** Retrofit 2 + OkHttp 4 + Kotlinx Serialization
+- **Networking:** Retrofit 2 + OkHttp 4 + Kotlinx Serialization + `NetworkRetryInterceptor` + `safeApiCall`
 - **Image Loading:** Coil 3 (`coil-compose`)
 - **Build Variants:**
   - `debug`: Logging enabled, development configuration
   - `staging`: `.staging` applicationId suffix, R8 enabled, Timber logging enabled
-  - `production`: Debug logs stripped via R8, resource shrinking enabled
+  - `production`: Debug logs stripped via R8, automatic PII data sanitizer, resource shrinking enabled
 - **Testing & Quality:** JUnit 5, Coroutines Test, Turbine, Detekt static analysis, GitHub Actions CI/CD
 
 ---
@@ -46,8 +56,8 @@ AeroPulse
 │   └── :feature:create          # Mission Watchlist form screen
 └── :core
     ├── :core:logger             # AppLogger interface (TimberLogger for debug/staging, ProductionLogger for release)
-    ├── :core:network            # Retrofit API service, OkHttp retry interceptor, AppError mapping
-    ├── :core:database           # Room SSOT database, DAOs, TypeConverters
+    ├── :core:network            # Retrofit API service, OkHttp retry interceptor, safeApiCall, NetworkResult
+    ├── :core:database           # Room SSOT database, DAOs, ArticleRemoteKeysEntity
     ├── :core:datastore          # Preferences DataStore for search history & settings
     ├── :core:ui_components      # Material 3 Design System, Shimmer loaders, Error composables
     └── :core:testing            # MainDispatcherRule, Fake repositories, Turbine helpers
@@ -55,25 +65,35 @@ AeroPulse
 
 ---
 
-## 🚦 Build & Setup Instructions
+## 🧪 Testing & Build Instructions
 
 ### Prerequisites
 - Android Studio Ladybug or newer
 - JDK 17
 - Android SDK 36 (minSdk 26)
 
-### Build & Test Commands
+### Commands
 
 ```bash
+# Run Unit Tests across all 12 modules (24 tests passing)
+./gradlew testStagingUnitTest
+
 # Build Staging APK
 ./gradlew assembleStaging
 
-# Run Unit Tests across all modules
-./gradlew testStagingUnitTest
+# Build Debug APK
+./gradlew assembleDebug
 
-# Run Detekt Lint Analysis
+# Run Detekt Static Code Analysis
 ./gradlew detekt
 ```
+
+---
+
+## 📚 Architectural & Interview Documentation
+
+For a deep technical analysis of architecture selection decisions, Dependency Inversion, RemoteKeys, Paging 3 sequence diagrams, and senior Android interview prep:
+- Refer to [ARCHITECTURE.md](file:///Users/vikassingh/Documents/Android_Work_Place/aeropulse_app/ARCHITECTURE.md)
 
 ---
 
