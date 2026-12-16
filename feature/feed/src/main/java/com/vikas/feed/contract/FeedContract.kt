@@ -23,5 +23,5 @@ sealed interface FeedUiIntent {
 sealed interface FeedUiEffect {
     data class NavigateToDetail(val articleId: String) : FeedUiEffect
     data object NavigateToCreateWatchlist : FeedUiEffect
-    data class ShowSnackbar(val message: String) : FeedUiEffect
+    data class ShowSnackBar(val message: String) : FeedUiEffect
 }

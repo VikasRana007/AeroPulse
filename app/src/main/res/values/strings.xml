@@ -1,3 +1,43 @@
 <resources>
-    <string name="app_name">AeroPulse</string>
-</resources>
+        <!-- App & General -->
+        <string name="app_name">AeroPulse</string>
+        <string name="app_title">AeroPulse 🚀</string>
+        <string name="try_again">Try Again</string>
+        <string name="oops">🚀 Oops!</string>
+        <string name="back">Back</string>
+        <string name="clear">Clear</string>
+        <string name="cancel">Cancel</string>
+        <string name="ok">OK</string>
+
+        <!-- News Feed Screen -->
+        <string name="search_placeholder">Search spaceflight news…</string>
+        <string name="search_icon_desc">Search</string>
+        <string name="clear_search_desc">Clear search</string>
+        <string name="create_watchlist_icon_desc">Create Watchlist</string>
+        <string name="no_articles_title">No Articles Found</string>
+        <string name="no_articles_subtitle">Try clearing your search query or filters.</string>
+        <string name="no_articles_matching_query">No matching articles for \'%1$s\'.</string>
+        <string name="pull_to_refresh_subtitle">Pull down to refresh space news.</string>
+
+        <!-- Article Detail Screen -->
+        <string name="article_detail_title">Article Detail</string>
+        <string name="bookmark_icon_desc">Bookmark</string>
+        <string name="read_full_article">Read Full Article on %1$s</string>
+        <string name="article_url_unavailable">Article URL is not available</string>
+
+        <!-- Create Mission Watchlist Screen -->
+        <string name="create_watchlist_title">Create Mission Watchlist</string>
+        <string name="mission_title_label">Mission Title *</string>
+        <string name="target_agency_label">Target Space Agency</string>
+        <string name="target_launch_date_label">Target Launch Date *</string>
+        <string name="select_launch_date">Select Launch Date</string>
+        <string name="watch_priority_label">Watch Priority</string>
+        <string name="personal_notes_label">Personal Notes</string>
+        <string name="save_watchlist_button">Save Mission Watchlist</string>
+        <string name="resolve_form_errors">Please resolve form errors before saving</string>
+        <string name="watchlist_saved_toast">Mission Watchlist Saved!</string>
+
+        <string name="shimmer_image_desc">Loading article image</string>
+        <string name="shimmer_card_desc">Loading article card</string>
+
+    </resources>

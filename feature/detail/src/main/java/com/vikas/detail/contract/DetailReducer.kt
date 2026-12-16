@@ -1,8 +1,9 @@
 package com.vikas.detail.contract
 
 import com.vikas.ui_components.mvi.ReduceResult
+import javax.inject.Inject
 
-class DetailReducer {
+class DetailReducer @Inject constructor() {
 
     fun reduce(currentState: DetailUiState, intent: DetailUiIntent): ReduceResult<DetailUiState, DetailUiEffect> {
         return when (intent) {

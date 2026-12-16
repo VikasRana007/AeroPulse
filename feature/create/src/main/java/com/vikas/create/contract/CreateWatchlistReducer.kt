@@ -3,8 +3,9 @@ package com.vikas.create.contract
 import com.vikas.domain.validator.ValidationResult
 import com.vikas.domain.validator.WatchlistFormValidator
 import com.vikas.ui_components.mvi.ReduceResult
+import javax.inject.Inject
 
-class CreateWatchlistReducer {
+class CreateWatchlistReducer @Inject constructor() {
 
     fun reduce(currentState: CreateWatchlistUiState, intent: CreateWatchlistUiIntent): ReduceResult<CreateWatchlistUiState, CreateWatchlistUiEffect> {
         return when (intent) {
