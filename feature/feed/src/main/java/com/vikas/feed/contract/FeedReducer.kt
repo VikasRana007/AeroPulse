@@ -1,8 +1,9 @@
 package com.vikas.feed.contract
 
 import com.vikas.ui_components.mvi.ReduceResult
+import javax.inject.Inject
 
-class FeedReducer {
+class FeedReducer @Inject constructor() {
 
     fun reduce(currentState: FeedUiState, intent: FeedUiIntent): ReduceResult<FeedUiState, FeedUiEffect> {
         return when (intent) {

@@ -4,8 +4,9 @@ import com.vikas.domain.model.Watchlist
 import com.vikas.domain.repository.WatchlistRepository
 import com.vikas.domain.validator.ValidationResult
 import com.vikas.domain.validator.WatchlistFormValidator
+import javax.inject.Inject
 
-class SaveWatchlistUseCase(
+class SaveWatchlistUseCase @Inject constructor(
     private val watchlistRepository: WatchlistRepository
 ) {
     suspend operator fun invoke(watchlist: Watchlist): Result<Unit> {

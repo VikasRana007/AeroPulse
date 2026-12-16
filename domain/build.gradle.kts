@@ -8,6 +8,7 @@ android {
 }
 
 dependencies {
+    implementation("javax.inject:javax.inject:1")
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.core.ktx)
 

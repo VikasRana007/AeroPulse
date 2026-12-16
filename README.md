@@ -10,9 +10,9 @@ Built with modern Android development best practices: 100% Jetpack Compose, stat
 
 - [x] **Phase 1 (Completed):** Version catalog, `build-logic` convention plugins, `:core:logger` (stateless `AppLogger`, `TimberLogger`, `ProductionLogger` with automatic PII data sanitizer, Hilt DI, unit tests), and GitHub Actions CI/CD workflow.
 - [x] **Phase 2 (Completed):** Domain business logic (`:domain`), network infrastructure (`:core:network`), Room SSOT database (`:core:database`), Preferences DataStore (`:core:datastore`), and offline-first repositories & `ArticleRemoteMediator` (`:data`).
-- [ ] **Phase 3:** Core MVI contracts (`UiState`, `UiIntent`, `UiEffect`, pure synchronous `Reducer`) + Navigation 3 `NavKey` routes & back-stack holder.
-- [ ] **Phase 4:** `:core:ui_components` + `:feature:feed`, `:feature:detail`, and `:feature:create` Compose screens.
-- [ ] **Phase 5:** Complete unit test suite for pure `Reducer` transitions, Use Cases, and ViewModel `Flow`/debounce behavior.
+- [x] **Phase 3 (Completed):** Core MVI contracts (`UiState`, `UiIntent`, `UiEffect`), pure synchronous `Reducer` state machines (`FeedReducer`, `DetailReducer`, `CreateWatchlistReducer`), and Navigation 3 `NavKey` type-safe routes & `Navigator` reactive back-stack holder.
+- [ ] **Phase 4:** `:core:ui_components` (Material 3 tokens, Shimmers, Error composables) + `:feature:feed`, `:feature:detail`, and `:feature:create` Compose screens.
+- [ ] **Phase 5:** Complete unit test suite for ViewModels (`Flow`/debounce behavior) and end-to-end MVI state flows.
 
 ---
 
@@ -59,7 +59,7 @@ AeroPulse
     ├── :core:network            # Retrofit API service, OkHttp retry interceptor, safeApiCall, NetworkResult
     ├── :core:database           # Room SSOT database, DAOs, ArticleRemoteKeysEntity
     ├── :core:datastore          # Preferences DataStore for search history & settings
-    ├── :core:ui_components      # Material 3 Design System, Shimmer loaders, Error composables
+    ├── :core:ui_components      # Material 3 Design System, Shimmer loaders, Error composables, NavKey & Navigator
     └── :core:testing            # MainDispatcherRule, Fake repositories, Turbine helpers
 ```
 
@@ -75,7 +75,7 @@ AeroPulse
 ### Commands
 
 ```bash
-# Run Unit Tests across all 12 modules (24 tests passing)
+# Run Unit Tests across all 12 modules (45 tests passing)
 ./gradlew testStagingUnitTest
 
 # Build Staging APK

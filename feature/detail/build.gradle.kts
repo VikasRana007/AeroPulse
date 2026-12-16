@@ -14,6 +14,7 @@ dependencies {
     implementation(project(":core:logger"))
 
     implementation(libs.androidx.browser)
+    implementation(libs.androidx.compose.material.icons)
     implementation(libs.coil.compose)
 
     testImplementation(libs.junit4)
