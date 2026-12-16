@@ -1,4 +1,6 @@
 package com.vikas.ui_components.mvi
 
-class ReducerResult {
-}
+data class ReduceResult<State, Effect>(
+    val state: State,
+    val effect: Effect? = null
+)
