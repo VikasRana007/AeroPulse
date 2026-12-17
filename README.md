@@ -72,10 +72,26 @@ AeroPulse
 - JDK 17
 - Android SDK 36 (minSdk 26)
 
+### 📊 Comprehensive Unit Test Results (77/77 Passed 🚀)
+
+| Module                | Test Classes / Coverage Focus                                                                 |           Status           |
+|:----------------------|:----------------------------------------------------------------------------------------------|:--------------------------:|
+| `:feature:feed`       | `FeedViewModelTest`, `FeedReducerTest`                                                        |      11/11 Passed ✅       |
+| `:feature:detail`     | `DetailViewModelTest`, `DetailReducerTest`                                                    |      10/10 Passed ✅       |
+| `:feature:create`     | `CreateWatchlistViewModelTest`, `CreateWatchlistReducerTest`                                  |      10/10 Passed ✅       |
+| `:domain`             | Use Cases (`GetArticles`, `Search`, `Refresh`, `GetDetail`, `SaveWatchlist`), Form Validators |      15/15 Passed ✅       |
+| `:data`               | `ArticleRepositoryImplTest`, `WatchlistRepositoryImplTest`, `ArticleMappersTest`              |       8/8 Passed ✅        |
+| `:core:datastore`     | `UserPreferencesRepositoryTest`                                                               |       3/3 Passed ✅        |
+| `:core:logger`        | `AppLoggerTest` (PII Sanitization, Timber/Production loggers)                                 |       5/5 Passed ✅        |
+| `:core:network`       | `SafeApiCallTest` & Interceptor tests                                                         |       4/4 Passed ✅        |
+| `:core:ui_components` | `NavigatorTest` & UI Component tests                                                          |       8/8 Passed ✅        |
+| `:app` & `:core`      | Root project context tests                                                                    |       3/3 Passed ✅        |
+| **Total**             | **All 12 Modules Verified**                                                                   | **77/77 Passed (100%)** 🎉 |
+
 ### Commands
 
 ```bash
-# Run Unit Tests across all 12 modules (45 tests passing)
+# Run Unit Tests across all 12 modules (77 tests passing)
 ./gradlew testStagingUnitTest
 
 # Build Staging APK
