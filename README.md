@@ -11,8 +11,8 @@ Built with modern Android development best practices: 100% Jetpack Compose, stat
 - [x] **Phase 1 (Completed):** Version catalog, `build-logic` convention plugins, `:core:logger` (stateless `AppLogger`, `TimberLogger`, `ProductionLogger` with automatic PII data sanitizer, Hilt DI, unit tests), and GitHub Actions CI/CD workflow.
 - [x] **Phase 2 (Completed):** Domain business logic (`:domain`), network infrastructure (`:core:network`), Room SSOT database (`:core:database`), Preferences DataStore (`:core:datastore`), and offline-first repositories & `ArticleRemoteMediator` (`:data`).
 - [x] **Phase 3 (Completed):** Core MVI contracts (`UiState`, `UiIntent`, `UiEffect`), pure synchronous `Reducer` state machines (`FeedReducer`, `DetailReducer`, `CreateWatchlistReducer`), and Navigation 3 `NavKey` type-safe routes & `Navigator` reactive back-stack holder.
-- [ ] **Phase 4:** `:core:ui_components` (Material 3 tokens, Shimmers, Error composables) + `:feature:feed`, `:feature:detail`, and `:feature:create` Compose screens.
-- [ ] **Phase 5:** Complete unit test suite for ViewModels (`Flow`/debounce behavior) and end-to-end MVI state flows.
+- [x] **Phase 4 (Completed):** `:core:ui_components` (Material 3 tokens, Shimmers, Error composables) + `:feature:feed`, `:feature:detail`, and `:feature:create` Compose screens.
+- [x] **Phase 5 (Completed):** Complete unit test suite for ViewModels (`Flow`/debounce behavior), Use Cases, Repositories, and end-to-end MVI state flows.
 
 ---
 

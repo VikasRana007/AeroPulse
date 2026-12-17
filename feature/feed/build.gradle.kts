@@ -18,5 +18,7 @@ dependencies {
     implementation(libs.coil.compose)
 
     testImplementation(libs.junit4)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
     testImplementation(project(":core:testing"))
 }
