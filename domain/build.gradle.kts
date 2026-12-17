@@ -16,4 +16,5 @@ dependencies {
     testImplementation(libs.junit5.api)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
+    testImplementation(project(":core:testing"))
 }

@@ -24,5 +24,7 @@ dependencies {
     implementation(libs.androidx.paging.compose)
 
     testImplementation(libs.junit4)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
     testImplementation(project(":core:testing"))
 }
