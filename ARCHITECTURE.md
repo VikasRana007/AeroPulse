@@ -35,9 +35,16 @@
 | **Hilt**                        | `2.61`          | Latest Hilt DI release.                                         |
 | **Java JDK**                    | `17`            | Standard JVM Target across all modules.                         |
 
-## 4. Execution Roadmap
-- **Phase 1 (Completed):** Version catalog, `build-logic` convention plugins, `:core:logger` (AppLogger, Timber, ProductionLogger, Hilt module, unit tests), and CI/CD workflow.
-- **Phase 2:** `:domain` models/use cases/validators, `:core:network`, `:core:database`, `:core:datastore`, and `:data` repository implementations.
-- **Phase 3:** Core MVI contracts (`UiState`, `UiIntent`, `UiEffect`, pure `Reducer`) + Navigation 3 `NavKey` routes & back-stack holder.
-- **Phase 4:** `:core:ui_components` + `:feature:feed`, `:feature:detail`, and `:feature:create` Compose screens.
-- **Phase 5:** Unit test suite for pure `Reducer` transitions, Use Cases, and ViewModel `Flow`/debounce behavior.
+## 4. Execution Roadmap Status
+- **Phase 1 (Completed):** Version catalog, `build-logic` convention plugins, `:core:logger` (`AppLogger`, `TimberLogger`, `ProductionLogger` with PII sanitizer, Hilt module, unit tests), and GitHub Actions CI/CD workflow.
+- **Phase 2 (Completed):** `:domain` models/use cases/validators, `:core:network`, `:core:database`, `:core:datastore`, and `:data` offline-first repository implementations & `ArticleRemoteMediator`.
+- **Phase 3 (Completed):** Core MVI contracts (`UiState`, `UiIntent`, `UiEffect`, pure synchronous `Reducer`) + Navigation 3 (`androidx.navigation3`) `NavKey` type-safe routes & `Navigator` back-stack holder.
+- **Phase 4 (Completed):** `:core:ui_components` (Material 3 tokens, Shimmers, Error/Empty states) + `:feature:feed`, `:feature:detail`, and `:feature:create` Compose screens.
+- **Phase 5 (Completed):** Comprehensive 77-test unit test suite across all 12 modules covering ViewModels (`FeedViewModelTest`, `DetailViewModelTest`, `CreateWatchlistViewModelTest`), Use Cases, Repositories, DataStore, and Logger.
+
+## 5. Pending Project Features & Next Roadmap Steps
+- **Watchlist Dashboard Screen (`:feature:watchlist`):** Create a dedicated Watchlist List Screen to view saved launch watchlists from Room DB, display countdown timers to target launch dates, filter by priority (`HIGH`, `MEDIUM`, `LOW`), and manage/delete entries.
+- **Bookmarks / Offline Saved Articles Screen:** Create a dedicated screen to list all articles bookmarked for offline reading via `ArticleDao.getSavedArticles()`.
+- **Paging 3 UI Integration in Feed:** Wire `LazyPagingItems<Article>` directly into `FeedScreen` with infinite scroll paging and shimmer placeholders.
+- **UI Screenshot & Compose Integration Tests:** Add Compose UI test suite (`createComposeRule`) for screen interaction and state verification.
+- **Release Optimization & Play Store Readiness:** App Launcher Icon (`ic_launcher`), AndroidX Splash Screen, R8/ProGuard obfuscation rule validation, and Release AAB bundle (`./gradlew bundleProduction`).
