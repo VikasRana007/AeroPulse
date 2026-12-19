@@ -9,7 +9,6 @@ import com.vikas.domain.usecase.ToggleSaveArticleUseCase
 import com.vikas.testing.FakeAppLogger
 import com.vikas.testing.FakeArticleRepository
 import com.vikas.testing.MainDispatcherRule
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -18,7 +17,6 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
-@OptIn(ExperimentalCoroutinesApi::class)
 class BookmarksViewModelTest {
 
     @get:Rule
@@ -27,17 +25,19 @@ class BookmarksViewModelTest {
 
     private lateinit var fakeRepository: FakeArticleRepository
     private lateinit var logger: FakeAppLogger
-    private lateinit var viewModel: BookmarksViewModel
+    private lateinit var getSavedArticlesUseCase: GetSavedArticlesUseCase
+    private lateinit var toggleSaveArticleUseCase: ToggleSaveArticleUseCase
 
     @Before
     fun setUp() {
         fakeRepository = FakeArticleRepository()
         logger = FakeAppLogger()
+        getSavedArticlesUseCase = GetSavedArticlesUseCase(fakeRepository)
+        toggleSaveArticleUseCase = ToggleSaveArticleUseCase(fakeRepository)
+    }
 
-        val getSavedArticlesUseCase = GetSavedArticlesUseCase(fakeRepository)
-        val toggleSaveArticleUseCase = ToggleSaveArticleUseCase(fakeRepository)
-
-        viewModel = BookmarksViewModel(
+    private fun createViewModel(): BookmarksViewModel {
+        return BookmarksViewModel(
             getSavedArticlesUseCase = getSavedArticlesUseCase,
             toggleSaveArticleUseCase = toggleSaveArticleUseCase,
             logger = logger
@@ -50,16 +50,20 @@ class BookmarksViewModelTest {
         val article2 = Article("2", "Unsaved Falcon", "https://url2", "https://img2", "NASA", "Summary 2", "2026-01-02", "2026-01-02", isSaved = false)
         fakeRepository.setArticles(listOf(article1, article2))
 
+        val viewModel = createViewModel()
+        testScheduler.advanceUntilIdle()
+
         viewModel.uiState.test {
-            val state = awaitItem()
-            assertFalse(state.isLoading)
-            assertEquals(1, state.articles.size)
-            assertEquals("Saved Starship", state.articles[0].title)
+            val loadedState = awaitItem()
+            assertFalse(loadedState.isLoading)
+            assertEquals(1, loadedState.articles.size)
+            assertEquals("Saved Starship", loadedState.articles[0].title)
         }
     }
 
     @Test
     fun articleClicked_emitsNavigateToDetailEffect() = runTest(mainDispatcherRule.testDispatcher) {
+        val viewModel = createViewModel()
         viewModel.uiEffect.test {
             viewModel.onIntent(BookmarksUiIntent.ArticleClicked("101"))
             val effect = awaitItem()
@@ -70,6 +74,7 @@ class BookmarksViewModelTest {
 
     @Test
     fun backClicked_emitsNavigateBackEffect() = runTest(mainDispatcherRule.testDispatcher) {
+        val viewModel = createViewModel()
         viewModel.uiEffect.test {
             viewModel.onIntent(BookmarksUiIntent.BackClicked)
             val effect = awaitItem()
@@ -82,8 +87,13 @@ class BookmarksViewModelTest {
         val article = Article("101", "Bookmarked Launch", "https://url", "https://img", "NASA", "Summary", "2026", "2026", isSaved = true)
         fakeRepository.setArticles(listOf(article))
 
+        val viewModel = createViewModel()
+        testScheduler.advanceUntilIdle()
+
         viewModel.uiEffect.test {
             viewModel.onIntent(BookmarksUiIntent.ToggleBookmarkClicked("101"))
+            testScheduler.advanceUntilIdle()
+
             val effect = awaitItem()
             assertTrue(effect is BookmarksUiEffect.ShowSnackBar)
             assertEquals("Bookmark removed", (effect as BookmarksUiEffect.ShowSnackBar).message)
