@@ -13,6 +13,7 @@ dependencies {
     implementation(project(":core:ui_components"))
     implementation(project(":core:logger"))
 
+    implementation(libs.androidx.compose.material.icons)
     implementation(libs.androidx.paging.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.coil.compose)

@@ -15,6 +15,7 @@ dependencies {
     implementation(project(":feature:feed"))
     implementation(project(":feature:detail"))
     implementation(project(":feature:create"))
+    implementation(project(":feature:bookmarks"))
     implementation(project(":core:logger"))
     implementation(project(":core:network"))
     implementation(project(":core:database"))
