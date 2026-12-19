@@ -84,13 +84,11 @@ class DetailViewModel @Inject constructor(
                         isSaved = isSaved,
                         article = _uiState.value.article?.copy(isSaved = isSaved)
                     )
+                    val message = if (isSaved) "Article bookmarked" else "Bookmark removed"
+                    _uiEffect.send(DetailUiEffect.ShowSnackBar(message))
                 }
                 .onFailure { error ->
                     logger.e("DetailViewModel", "Failed to toggle bookmark for $currentArticleId", error)
-                    _uiState.value = _uiState.value.copy(
-                        isSaved = !(_uiState.value.isSaved),
-                        article = _uiState.value.article?.copy(isSaved = !(_uiState.value.isSaved))
-                    )
                     _uiEffect.send(DetailUiEffect.ShowSnackBar(error.localizedMessage ?: "Failed to update bookmark"))
                 }
         }

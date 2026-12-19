@@ -17,16 +17,7 @@ class DetailReducer @Inject constructor() {
                 )
             }
             is DetailUiIntent.ToggleSaveClicked -> {
-                val newSaveState = !currentState.isSaved
-                ReduceResult(
-                    state = currentState.copy(
-                        isSaved = newSaveState,
-                        article = currentState.article?.copy(isSaved = newSaveState)
-                    ),
-                    effect = DetailUiEffect.ShowSnackBar(
-                        if (newSaveState) "Article bookmarked" else "Bookmark removed"
-                    )
-                )
+                ReduceResult(state = currentState)
             }
             is DetailUiIntent.OpenInBrowserClicked -> {
                 val url = currentState.article?.url
