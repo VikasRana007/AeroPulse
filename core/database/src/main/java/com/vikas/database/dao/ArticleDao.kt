@@ -23,6 +23,9 @@ interface ArticleDao {
     @Query("SELECT * FROM articles WHERE title LIKE '%' || :query || '%' OR summary LIKE '%' || :query || '%' ORDER BY publishedAt DESC")
     fun searchArticlesStream(query: String): Flow<List<ArticleEntity>>
 
+    @Query("SELECT * FROM articles WHERE isSaved = 1 ORDER BY publishedAt DESC")
+    fun getSavedArticlesStream(): Flow<List<ArticleEntity>>
+
     @Query("SELECT * FROM articles WHERE id = :id LIMIT 1")
     suspend fun getArticleById(id: String): ArticleEntity?
 

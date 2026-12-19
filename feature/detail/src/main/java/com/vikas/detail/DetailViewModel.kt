@@ -7,6 +7,7 @@ import com.vikas.detail.contract.DetailUiEffect
 import com.vikas.detail.contract.DetailUiIntent
 import com.vikas.detail.contract.DetailUiState
 import com.vikas.domain.usecase.GetArticleDetailUseCase
+import com.vikas.domain.usecase.ToggleSaveArticleUseCase
 import com.vikas.logger.AppLogger
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
@@ -20,6 +21,7 @@ import javax.inject.Inject
 @HiltViewModel
 class DetailViewModel @Inject constructor(
     private val getArticleDetailUseCase: GetArticleDetailUseCase,
+    private val toggleSaveArticleUseCase: ToggleSaveArticleUseCase,
     private val logger: AppLogger,
     private val reducer: DetailReducer = DetailReducer()
 ) : ViewModel() {
@@ -38,6 +40,10 @@ class DetailViewModel @Inject constructor(
             loadArticle(intent.articleId)
         }
 
+        if (intent is DetailUiIntent.ToggleSaveClicked) {
+            toggleBookmark()
+        }
+
         result.effect?.let { effect ->
             viewModelScope.launch {
                 _uiEffect.send(effect)
@@ -50,6 +56,7 @@ class DetailViewModel @Inject constructor(
             getArticleDetailUseCase(articleId)
                 .onSuccess { article ->
                     _uiState.value = _uiState.value.copy(
+                        articleId = article.id,
                         article = article,
                         isSaved = article.isSaved,
                         isLoading = false
@@ -61,6 +68,28 @@ class DetailViewModel @Inject constructor(
                         isLoading = false,
                         error = error.localizedMessage ?: "Failed to load article detail"
                     )
+                }
+        }
+    }
+
+    private fun toggleBookmark() {
+        val currentArticleId = _uiState.value.articleId.ifBlank { _uiState.value.article?.id ?: "" }
+        if (currentArticleId.isBlank()) return
+
+        viewModelScope.launch {
+            toggleSaveArticleUseCase(currentArticleId)
+                .onSuccess { isSaved ->
+                    logger.i("DetailViewModel", "Toggled bookmark for $currentArticleId: isSaved=$isSaved")
+                    _uiState.value = _uiState.value.copy(
+                        isSaved = isSaved,
+                        article = _uiState.value.article?.copy(isSaved = isSaved)
+                    )
+                    val message = if (isSaved) "Article bookmarked" else "Bookmark removed"
+                    _uiEffect.send(DetailUiEffect.ShowSnackBar(message))
+                }
+                .onFailure { error ->
+                    logger.e("DetailViewModel", "Failed to toggle bookmark for $currentArticleId", error)
+                    _uiEffect.send(DetailUiEffect.ShowSnackBar(error.localizedMessage ?: "Failed to update bookmark"))
                 }
         }
     }

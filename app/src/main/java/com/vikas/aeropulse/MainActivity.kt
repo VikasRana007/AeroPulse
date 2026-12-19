@@ -1,5 +1,6 @@
 package com.vikas.aeropulse
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -13,12 +14,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.vikas.aeropulse.ui.theme.AeroPulseTheme
+import com.vikas.bookmarks.BookmarksScreen
+import com.vikas.bookmarks.BookmarksViewModel
 import com.vikas.create.CreateWatchlistScreen
 import com.vikas.create.CreateWatchlistViewModel
 import com.vikas.detail.DetailScreen
 import com.vikas.detail.DetailViewModel
 import com.vikas.feed.FeedScreen
 import com.vikas.feed.FeedViewModel
+import com.vikas.uicomponents.navigation.DeepLinkHandler
 import com.vikas.uicomponents.navigation.NavKey
 import com.vikas.uicomponents.navigation.Navigator
 import dagger.hilt.android.AndroidEntryPoint
@@ -26,19 +30,40 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    private var navigator: Navigator? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        val initialDestination = DeepLinkHandler.parseUri(intent?.data) ?: NavKey.Feed
+
         setContent {
             AeroPulseTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    val navigator = remember { Navigator(startDestination = NavKey.Feed) }
-                    AeroPulseNavHost(navigator = navigator)
+                    val nav = remember {
+                        Navigator(startDestination = NavKey.Feed).also {
+                            if (initialDestination != NavKey.Feed) {
+                                it.goTo(initialDestination)
+                            }
+                        }
+                    }
+                    navigator = nav
+                    AeroPulseNavHost(navigator = nav)
                 }
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val destination = DeepLinkHandler.parseUri(intent.data)
+        if (destination != null) {
+            navigator?.goTo(destination)
         }
     }
 }
@@ -65,6 +90,9 @@ fun AeroPulseNavHost(
                 onNavigateToCreateWatchlist = {
                     navigator.goTo(NavKey.CreateWatchlist)
                 },
+                onNavigateToBookmarks = {
+                    navigator.goTo(NavKey.Bookmarks)
+                },
                 modifier = modifier
             )
         }
@@ -83,6 +111,19 @@ fun AeroPulseNavHost(
             val createViewModel: CreateWatchlistViewModel = hiltViewModel()
             CreateWatchlistScreen(
                 viewModel = createViewModel,
+                onNavigateBack = {
+                    navigator.goBack()
+                },
+                modifier = modifier
+            )
+        }
+        is NavKey.Bookmarks -> {
+            val bookmarksViewModel: BookmarksViewModel = hiltViewModel()
+            BookmarksScreen(
+                viewModel = bookmarksViewModel,
+                onNavigateToDetail = { articleId ->
+                    navigator.goTo(NavKey.ArticleDetail(articleId))
+                },
                 onNavigateBack = {
                     navigator.goBack()
                 },

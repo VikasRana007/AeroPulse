@@ -29,6 +29,12 @@ class FakeArticleRepository : ArticleRepository {
         }
     }
 
+    override fun getSavedArticlesStream(): Flow<List<Article>> {
+        return articlesFlow.map { list ->
+            list.filter { it.isSaved }
+        }
+    }
+
     override suspend fun getArticleById(id: String): Result<Article> {
         if (shouldFailGetById) {
             return Result.failure(IllegalStateException("Article not found: $id"))
