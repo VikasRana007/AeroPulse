@@ -9,6 +9,7 @@ import com.vikas.domain.usecase.ToggleSaveArticleUseCase
 import com.vikas.testing.FakeAppLogger
 import com.vikas.testing.FakeArticleRepository
 import com.vikas.testing.MainDispatcherRule
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -17,6 +18,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class BookmarksViewModelTest {
 
     @get:Rule
@@ -51,13 +53,12 @@ class BookmarksViewModelTest {
         fakeRepository.setArticles(listOf(article1, article2))
 
         val viewModel = createViewModel()
-        testScheduler.advanceUntilIdle()
 
         viewModel.uiState.test {
-            val loadedState = awaitItem()
-            assertFalse(loadedState.isLoading)
-            assertEquals(1, loadedState.articles.size)
-            assertEquals("Saved Starship", loadedState.articles[0].title)
+            val state = awaitItem()
+            assertFalse(state.isLoading)
+            assertEquals(1, state.articles.size)
+            assertEquals("Saved Starship", state.articles[0].title)
         }
     }
 
@@ -88,7 +89,6 @@ class BookmarksViewModelTest {
         fakeRepository.setArticles(listOf(article))
 
         val viewModel = createViewModel()
-        testScheduler.advanceUntilIdle()
 
         viewModel.uiEffect.test {
             viewModel.onIntent(BookmarksUiIntent.ToggleBookmarkClicked("101"))
