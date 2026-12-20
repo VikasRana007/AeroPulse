@@ -26,7 +26,7 @@ class DetailReducerTest {
     }
 
     @Test
-    fun reduce_toggleSaveClicked_togglesBookmarkAndEmitsSnackbar() {
+    fun reduce_toggleSaveClicked_returnsUnchangedStateWithNoEffect() {
         val testArticle = Article(
             id = "101",
             title = "Title",
@@ -42,9 +42,8 @@ class DetailReducerTest {
 
         val result = reducer.reduce(initialState, DetailUiIntent.ToggleSaveClicked)
 
-        assertTrue(result.state.isSaved)
-        assertTrue(result.state.article?.isSaved == true)
-        assertTrue(result.effect is DetailUiEffect.ShowSnackBar)
+        assertEquals(initialState, result.state)
+        assertNull(result.effect)
     }
 
     @Test

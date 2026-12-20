@@ -111,6 +111,10 @@ private class FakeArticleDao : ArticleDao {
         }
     }
 
+    override fun getSavedArticlesStream(): Flow<List<ArticleEntity>> {
+        return flow.map { list -> list.filter { it.isSaved } }
+    }
+
     override suspend fun getArticleById(id: String): ArticleEntity? {
         return flow.value.find { it.id == id }
     }

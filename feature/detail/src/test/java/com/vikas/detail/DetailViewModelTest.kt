@@ -6,6 +6,7 @@ import com.vikas.detail.contract.DetailUiIntent
 import com.vikas.detail.contract.DetailUiState
 import com.vikas.domain.model.Article
 import com.vikas.domain.usecase.GetArticleDetailUseCase
+import com.vikas.domain.usecase.ToggleSaveArticleUseCase
 import com.vikas.testing.FakeAppLogger
 import com.vikas.testing.FakeArticleRepository
 import com.vikas.testing.MainDispatcherRule
@@ -33,9 +34,11 @@ class DetailViewModelTest {
         fakeRepository = FakeArticleRepository()
         logger = FakeAppLogger()
         val getArticleDetailUseCase = GetArticleDetailUseCase(fakeRepository)
+        val toggleSaveArticleUseCase = ToggleSaveArticleUseCase(fakeRepository)
 
         viewModel = DetailViewModel(
             getArticleDetailUseCase = getArticleDetailUseCase,
+            toggleSaveArticleUseCase = toggleSaveArticleUseCase,
             logger = logger
         )
     }
@@ -94,12 +97,21 @@ class DetailViewModelTest {
     }
 
     @Test
-    fun toggleSaveClicked_emitsShowSnackBarEffect() = runTest(mainDispatcherRule.testDispatcher) {
+    fun toggleSaveClicked_togglesBookmarkInRepositoryAndEmitsSnackBarEffect() = runTest(mainDispatcherRule.testDispatcher) {
+        val article = Article("101", "Artemis III Target", "https://url", "https://img", "NASA", "Summary", "2026-01-01", "2026-01-01", isSaved = false)
+        fakeRepository.setArticles(listOf(article))
+
+        viewModel.onIntent(DetailUiIntent.LoadArticle("101"))
+        testScheduler.advanceUntilIdle()
+
         viewModel.uiEffect.test {
             viewModel.onIntent(DetailUiIntent.ToggleSaveClicked)
+            testScheduler.advanceUntilIdle()
+
             val effect = awaitItem()
             assertTrue(effect is DetailUiEffect.ShowSnackBar)
             assertEquals("Article bookmarked", (effect as DetailUiEffect.ShowSnackBar).message)
+            assertTrue(viewModel.uiState.value.isSaved)
         }
     }
 

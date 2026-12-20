@@ -31,13 +31,21 @@ class ArticleRepositoryImpl @Inject constructor(
         }
     }
 
+    override fun getSavedArticlesStream(): Flow<List<Article>> {
+        return articleDao.getSavedArticlesStream().map { entities ->
+            entities.map { it.toDomain() }
+        }
+    }
+
     override suspend fun getArticleById(id: String): Result<Article> = runCatching {
         val cachedEntity = articleDao.getArticleById(id)
         if (cachedEntity != null) {
             cachedEntity.toDomain()
         } else {
             val remoteDto = api.getArticleById(id.toInt())
-            remoteDto.toDomain()
+            val entity = remoteDto.toEntity()
+            articleDao.insertArticles(listOf(entity))
+            entity.toDomain()
         }
     }.onFailure { e ->
         logger.e("ArticleRepositoryImpl", "Failed to fetch article $id", e)
