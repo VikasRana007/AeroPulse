@@ -47,7 +47,7 @@ class BookmarksViewModelTest {
     }
 
     @Test
-    fun observeSavedArticles_updatesUiStateWithBookmarkedArticles() = runTest(mainDispatcherRule.testDispatcher) {
+    fun observeSavedArticles_updatesUiStateWithBookmarkedArticles() = runTest {
         val article1 = Article("1", "Saved Starship", "https://url1", "https://img1", "SpaceNews", "Summary 1", "2026-01-01", "2026-01-01", isSaved = true)
         val article2 = Article("2", "Unsaved Falcon", "https://url2", "https://img2", "NASA", "Summary 2", "2026-01-02", "2026-01-02", isSaved = false)
         fakeRepository.setArticles(listOf(article1, article2))
@@ -63,7 +63,7 @@ class BookmarksViewModelTest {
     }
 
     @Test
-    fun articleClicked_emitsNavigateToDetailEffect() = runTest(mainDispatcherRule.testDispatcher) {
+    fun articleClicked_emitsNavigateToDetailEffect() = runTest {
         val viewModel = createViewModel()
         viewModel.uiEffect.test {
             viewModel.onIntent(BookmarksUiIntent.ArticleClicked("101"))
@@ -74,7 +74,7 @@ class BookmarksViewModelTest {
     }
 
     @Test
-    fun backClicked_emitsNavigateBackEffect() = runTest(mainDispatcherRule.testDispatcher) {
+    fun backClicked_emitsNavigateBackEffect() = runTest {
         val viewModel = createViewModel()
         viewModel.uiEffect.test {
             viewModel.onIntent(BookmarksUiIntent.BackClicked)
@@ -84,7 +84,7 @@ class BookmarksViewModelTest {
     }
 
     @Test
-    fun toggleBookmarkClicked_togglesStateAndEmitsShowSnackBarEffect() = runTest(mainDispatcherRule.testDispatcher) {
+    fun toggleBookmarkClicked_togglesStateAndEmitsShowSnackBarEffect() = runTest {
         val article = Article("101", "Bookmarked Launch", "https://url", "https://img", "NASA", "Summary", "2026", "2026", isSaved = true)
         fakeRepository.setArticles(listOf(article))
 
@@ -92,8 +92,6 @@ class BookmarksViewModelTest {
 
         viewModel.uiEffect.test {
             viewModel.onIntent(BookmarksUiIntent.ToggleBookmarkClicked("101"))
-            testScheduler.advanceUntilIdle()
-
             val effect = awaitItem()
             assertTrue(effect is BookmarksUiEffect.ShowSnackBar)
             assertEquals("Bookmark removed", (effect as BookmarksUiEffect.ShowSnackBar).message)
