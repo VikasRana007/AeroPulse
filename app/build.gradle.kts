@@ -22,7 +22,8 @@ dependencies {
     implementation(project(":core:datastore"))
     implementation(project(":core:ui_components"))
 
-    // Activity Compose, Navigation 3, Hilt Navigation
+    // Activity Compose, Navigation 3, Hilt Navigation, SplashScreen
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation3.runtime)
     implementation(libs.androidx.hilt.navigation.compose)
