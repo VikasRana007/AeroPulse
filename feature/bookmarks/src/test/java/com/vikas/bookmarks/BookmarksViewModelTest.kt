@@ -55,10 +55,13 @@ class BookmarksViewModelTest {
         val viewModel = createViewModel()
 
         viewModel.uiState.test {
-            val state = awaitItem()
-            assertFalse(state.isLoading)
-            assertEquals(1, state.articles.size)
-            assertEquals("Saved Starship", state.articles[0].title)
+            var item = awaitItem()
+            if (item.isLoading) {
+                item = awaitItem()
+            }
+            assertFalse(item.isLoading)
+            assertEquals(1, item.articles.size)
+            assertEquals("Saved Starship", item.articles[0].title)
         }
     }
 
