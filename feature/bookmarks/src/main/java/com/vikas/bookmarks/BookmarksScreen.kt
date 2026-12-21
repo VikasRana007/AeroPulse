@@ -1,7 +1,7 @@
 package com.vikas.bookmarks
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -32,6 +32,7 @@ import com.vikas.uicomponents.component.AeroPulseTitleText
 import com.vikas.uicomponents.component.ArticleCardItem
 import com.vikas.uicomponents.component.EmptyStateContent
 import com.vikas.uicomponents.component.ShimmerArticleCard
+import com.vikas.uicomponents.util.animateScrollEntrance
 import kotlinx.coroutines.flow.collectLatest
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -43,14 +44,14 @@ fun BookmarksScreen(
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.uiState.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
+    val snackBarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(Unit) {
         viewModel.uiEffect.collectLatest { effect ->
             when (effect) {
                 is BookmarksUiEffect.NavigateToDetail -> onNavigateToDetail(effect.articleId)
                 is BookmarksUiEffect.NavigateBack -> onNavigateBack()
-                is BookmarksUiEffect.ShowSnackBar -> snackbarHostState.showSnackbar(effect.message)
+                is BookmarksUiEffect.ShowSnackBar -> snackBarHostState.showSnackbar(effect.message)
             }
         }
     }
@@ -67,7 +68,7 @@ fun BookmarksScreen(
                 }
             )
         },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+        snackbarHost = { SnackbarHost(hostState = snackBarHostState) }
     ) { paddingValues ->
         BookmarksContent(
             state = state,
@@ -86,8 +87,14 @@ fun BookmarksContent(
     Box(modifier = modifier.fillMaxSize()) {
         when {
             state.isLoading -> {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    ShimmerArticleCard()
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(3) {
+                        ShimmerArticleCard()
+                    }
                 }
             }
             state.articles.isEmpty() -> {
@@ -99,7 +106,8 @@ fun BookmarksContent(
             else -> {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp)
+                    contentPadding = PaddingValues(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(
                         items = state.articles,
@@ -109,7 +117,9 @@ fun BookmarksContent(
                             article = article,
                             onClick = { onIntent(BookmarksUiIntent.ArticleClicked(article.id)) },
                             onBookmarkToggle = { onIntent(BookmarksUiIntent.ToggleBookmarkClicked(article.id)) },
-                            modifier = Modifier.padding(bottom = 12.dp)
+                            modifier = Modifier
+                                .animateItem()
+                                .animateScrollEntrance()
                         )
                     }
                 }
