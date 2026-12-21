@@ -63,27 +63,35 @@ fun Modifier.shimmerEffect(): Modifier = composed {
 fun ShimmerArticleCard(
     modifier: Modifier = Modifier
 ) {
+    val isDark = androidx.compose.foundation.isSystemInDarkTheme()
+    val purple40 = androidx.compose.ui.graphics.Color(0xFF6650A4)
+
     Card(
         modifier = modifier.fillMaxWidth(),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-        shape = RoundedCornerShape(12.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+        shape = RoundedCornerShape(16.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, purple40.copy(alpha = 0.45f)),
+        colors = CardDefaults.cardColors(
+            containerColor = if (isDark) androidx.compose.ui.graphics.Color(0xFF1E293B).copy(alpha = 0.9f) else androidx.compose.ui.graphics.Color(0xFFF8F9FA)
+        )
     ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+        Column(modifier = Modifier.padding(14.dp)) {
             // Shimmer Image
             ShimmerBox(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(180.dp),
-                shape = RoundedCornerShape(8.dp)
+                shape = RoundedCornerShape(10.dp)
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
             // Shimmer Badge Line
             ShimmerBox(
                 modifier = Modifier
                     .width(100.dp)
-                    .height(16.dp)
+                    .height(22.dp),
+                shape = RoundedCornerShape(20.dp)
             )
 
             Spacer(modifier = Modifier.height(8.dp))

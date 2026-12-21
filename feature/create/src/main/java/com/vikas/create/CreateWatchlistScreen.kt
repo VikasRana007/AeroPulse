@@ -118,6 +118,8 @@ fun CreateWatchlistContent(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        val purple40 = androidx.compose.ui.graphics.Color(0xFF6650A4)
+
         OutlinedTextField(
             value = state.title,
             onValueChange = { onIntent(CreateWatchlistUiIntent.TitleChanged(it)) },
@@ -129,7 +131,12 @@ fun CreateWatchlistContent(
                 }
             },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = purple40,
+                unfocusedBorderColor = purple40.copy(alpha = 0.6f),
+                cursorColor = purple40
+            )
         )
 
         AeroPulseTitleText(stringResource(R.string.target_agency_label))
@@ -191,7 +198,12 @@ fun CreateWatchlistContent(
                 } ?: AeroPulseBodyText("${state.notes.length}/250")
             },
             maxLines = 4,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                focusedBorderColor = purple40,
+                unfocusedBorderColor = purple40.copy(alpha = 0.6f),
+                cursorColor = purple40
+            )
         )
 
         Button(
