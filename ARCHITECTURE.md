@@ -43,7 +43,7 @@
 - **Phase 5 (Completed):** Comprehensive 77-test unit test suite across all 12 modules covering ViewModels (`FeedViewModelTest`, `DetailViewModelTest`, `CreateWatchlistViewModelTest`), Use Cases, Repositories, DataStore, and Logger.
 
 ## 5. Pending Project Features & Next Roadmap Steps
-- **Watchlist Dashboard Screen (`:feature:watchlist`):** Create a dedicated Watchlist List Screen to view saved launch watchlists from Room DB, display countdown timers to target launch dates, filter by priority (`HIGH`, `MEDIUM`, `LOW`), and manage/delete entries.
+- **Watchlist Dashboard Screen (`:feature:watchlist`):** Create a dedicated Watchlist List Screen to view saved launch watch lists from Room DB, display countdown timers to target launch dates, filter by priority (`HIGH`, `MEDIUM`, `LOW`), and manage/delete entries.
 - **Bookmarks / Offline Saved Articles Screen:** Create a dedicated screen to list all articles bookmarked for offline reading via `ArticleDao.getSavedArticles()`.
 - **Paging 3 UI Integration in Feed:** Wire `LazyPagingItems<Article>` directly into `FeedScreen` with infinite scroll paging and shimmer placeholders.
 - **UI Screenshot & Compose Integration Tests:** Add Compose UI test suite (`createComposeRule`) for screen interaction and state verification.
